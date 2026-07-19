@@ -18,9 +18,13 @@
   <ItemGroup>
     <PackageReference Include="Google.Protobuf" Version="3.27.2" />
     <PackageReference Include="Grpc.AspNetCore" Version="2.66.0" />
-    <!-- Grpc.Net.Client: the live ax.Agent().Memory() client dials the sidecar
-         MemoryProxyService (ADR-002). -->
-    <PackageReference Include="Grpc.Net.Client" Version="2.66.0" />
+    <!-- Grpc.Net.Client was declared here for the ax.Agent().Memory() client, but
+         `axiom build` regenerates service.csproj from a fixed template that does
+         NOT carry it, so it was already being silently dropped from the deployed
+         image (which is why this fixture builds and passes e2e without it). The
+         author-declared-NuGet-dep capability is EPIC-CSHARP-NUGET-DEPS; until it
+         ships the reference is removed so `axiom validate` (checkManifestDepDrop)
+         stops correctly flagging the silent drop. -->
     <PackageReference Include="Grpc.Tools" Version="2.66.0" PrivateAssets="All" />
   </ItemGroup>
 
