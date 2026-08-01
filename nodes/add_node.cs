@@ -26,7 +26,7 @@ public static class AddNodeNode
         // ADR-051/054: splice axiom-official/identity-demo's Identity into the
         // running graph and wire this node → it. The worker forks a child
         // execution that runs the spliced node to completion (L3.9/L3.10).
-        int newIid = ax.Mutation().Flow().AddNode("axiom-official/identity-demo", "0.1.0", null);
+        int newIid = ax.Mutation().Flow().AddNode("axiom-official/identity-demo", "0.1.0", "Identity", null);
         int current = ax.Reflection().Flow().Position().CurrentInstance;
         ax.Mutation().Flow().AddEdge(current, newIid, null);
         return new Pulse { Text = input.Text };

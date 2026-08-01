@@ -143,7 +143,7 @@ public interface IAxiomContext
     /// <summary>Buffered, additive mutation of the running flow graph.</summary>
     public interface IFlowMutation
     {
-        int AddNode(string packageName, string packageVersion, CanvasPosition? canvasPosition);
+        int AddNode(string packageName, string packageVersion, string nodeName, CanvasPosition? canvasPosition);
         void AddEdge(int srcInstance, int dstInstance, EdgeCondition? condition);
     }
 

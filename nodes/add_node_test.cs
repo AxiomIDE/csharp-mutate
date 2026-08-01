@@ -89,7 +89,7 @@ public class AddNodeTest
             public IAxiomContext.IFlowMutation Flow() => new FlowMut();
             private sealed class FlowMut : IAxiomContext.IFlowMutation
             {
-                public int AddNode(string pkg, string ver, IAxiomContext.CanvasPosition? pos) => 0;
+                public int AddNode(string pkg, string ver, string node, IAxiomContext.CanvasPosition? pos) => 0;
                 public void AddEdge(int src, int dst, IAxiomContext.EdgeCondition? cond) {}
             }
         }
